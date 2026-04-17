@@ -1,0 +1,340 @@
+body ,body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+   
+}
+
+.modal-state {
+    display: none;
+}
+main{
+    flex: 1;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    visibility: hidden; /* Hidden by default */
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* When checkbox is checked, display the modal overlay and box */
+.modal-state:checked + .modal-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    background-color: #319435;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Transition for the modal box */
+    transform: translateY(-50px); /* Start slightly above its natural position */
+    transition: transform 0.5s ease-out;
+    z-index: 9999;
+}
+.modal-state:checked + .modal-overlay .modal-box {
+    transform: translateY(0); /* Move to its natural position */
+}
+
+/* Style for open and close buttons */
+.modal-open-button, .modal-close-button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+    border-radius: 10px;
+    z-index: 9999;
+}
+
+.modal-close-button:hover, .modal-open-button:hover {
+    background-color: #367B48;
+}
+.modal-nav{
+    background-color: #367B48;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    align-items: center;
+    
+
+}
+.modal-image img{
+    border: 4px;
+    border-radius: 10px;
+
+}
+@media screen and (max-width: 600px) {
+    .modal-nav{
+    background-color: #367B48;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    margin-right: 0px;
+    align-items: center;
+
+}
+.modal-image img{
+    width: 80px;
+    height: 70px;
+    
+}
+
+}
+.modal-ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-right: 50px;
+    
+   
+   
+}
+.modal-li{
+    background-color: orangered;
+    border-radius: 10px solid red;
+    border-radius: 10px;
+    padding: 4px;
+    text-decoration: none;
+    color: white;
+    
+
+}
+.modal-li a:hover{
+    
+    background-color: rgb(195, 142, 123);
+    
+
+}
+.modal-li:hover{
+   background-color: rgb(195, 142, 123);
+   transform: scale(1.03s);
+   transition: color 0.5s ease-in-out;
+   cursor: pointer;
+    
+
+}
+.modal-li:active{
+    color: aliceblue;
+   
+    
+
+}
+.model-seccion-box{
+    list-style: none;
+    background-color: rgb(239, 241, 241);
+    border-radius: 10px ;
+    padding: 4px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 40px;
+
+}
+
+.model-seccion:hover{
+   background-color: white;
+   transform: scale(1.03s);
+   transition: background-color 0.5s ease-in-out;
+   cursor: pointer;
+
+}
+.model-seccion:active{
+    color: aliceblue !important;
+   
+
+
+}
+/*empieza*/
+.main-dispo-1{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: rgb(42, 135, 82);
+    color: white;
+    height: 100vh;
+}
+.main-dispo-1 h1,.main-dispo-1 p{
+    font-weight: bold;
+    font-style: italic;
+}
+.btn-eventos-info{
+    border: none;
+    border-radius: 6px;
+    padding:  10px;
+    background-color: orangered;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+
+
+}
+.btn-eventos-info:hover{
+    cursor: pointer;
+    text-decoration: underline white 2px;
+    background-color: rgb(198, 54, 2);
+    
+
+}
+.btn-eventos-info:active{
+     background-color: rgb(245, 122, 78);
+     text-decoration: none;
+    
+    
+
+}
+.eventos-image{
+    background-image: url("/image/eventos.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    width: 400px;
+    height: 400px;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+
+
+}
+
+/*hidden-muestras*/
+.second-gid-hidden{
+    display: none;
+   
+
+}
+.lipo{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+
+.second-gid-hidden-inside{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border: 2px solid rgb(108, 130, 117);
+    
+
+}
+.image-muestras-1{
+    background-image: url("/image/sabores.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    width: 200px;
+    height: 150px;
+    border-radius: 6px;
+}
+
+.image-muestras-2{
+     background-image: url("/image/sabores.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    width: 200px;
+    height: 150px;
+    border-radius: 6px;
+
+}
+.image-muestras-3{
+   background-image: url("/image/sabores.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    width: 200px;
+    height: 150px;
+    border-radius: 6px;
+}
+.root{
+    margin-top: 50px;
+    margin: 20px;
+}
+.expan-contact-side{
+    margin: 30px;
+    border: none;
+    border-radius: 6px;
+    padding:  10px;
+    background-color: orangered;
+    color: white;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: none;
+
+}
+.expan-contact-side:hover{
+    cursor: pointer;
+    text-decoration: underline white 2px;
+      background-color: rgb(215, 60, 4);
+    
+
+}
+.expan-contact-side:active{
+       background-color: rgb(240, 138, 102);
+     text-decoration: none;
+    
+}
+@media screen and (max-width:600px) {
+    .lipo{
+       display: flex;
+       flex-direction: column;
+
+    }
+    
+}
+/*footer styles*/
+.footer-down-one{
+    border-radius: 6px;
+    background-color: orangered;
+    text-align: center;
+    padding: 3px;
+   
+   
+}
+.footer-down-one a{
+    color: aliceblue;
+    font-size: 24px;
+    margin: 0 15px;
+    transition: 0.3s;
+   
+
+}
+.footer-down-one a:hover{
+    color: aliceblue;
+}
+.footer-down-one p{
+    color: aliceblue;
+    margin-top: 20px;
+    font-size: 14px;
+    
+}

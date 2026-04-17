@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/inventorystyles.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/South-Street/jquery-ui.css">
+
+
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <title>Store inventory</title>
+</head>
+<body>
+    <nav class="modal-nav">
+        <div class="modal-image">
+            <a href="#">
+                <img src="/image/Logo Moda Tipográfico Verde Aesthetic.png" alt="logo" width="100" height="90px">
+            </a>
+        </div>
+        <label for="toggle-modal"  class="modal-open-button">Menu</label>
+        <input type="checkbox" id="toggle-modal" class="modal-state">
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <ul class="modal-ul">
+                    <li class="modal-li"> <a href="/index3 1 1.html" class="modal-li" target="_blank">Home</a></li>
+
+                    <li class="modal-li"> <a href="/index3-3.html" class="modal-li" target="_blank">About us</a></li>
+
+                    <li class="modal-li"> <a href="/index3-2.html" class="modal-li" target="_blank">Contant</a></li>
+
+                    <li class="modal-li"> <a href="/index4-4.html" class="modal-li">Information</a></li>
+
+                    <li class="modal-li"> <a href="/index5-5.html" class="modal-li">Events</a></li>
+
+                    <li class="modal-li"> <a href="/index6-6.html" class="modal-li">Stores</a></li>
+                </ul>
+                <div class="model-seccion-box">
+                    <li class="model-seccion">sing in</li>
+
+                </div>
+            <label for="toggle-modal" class="modal-close-button"> close</label>
+
+            </div>
+       
+        </div>
+    </nav>
+    <main>
+        <div id="tabs">
+            <ul>
+                <li><a href="#tab1">Inventario</a></li>
+                <li><a href="#tab2">Distribuidores</a></li>
+                <li><a href="#tab3">Pendientes</a></li>
+            </ul>
+            <div id="tab1">
+                <div class="container-of-each">
+                    <a href="#fresa" id="gofresa">Fresa</a>
+                    <a href="#chantilly" id="gochantilly">chantilly</a>
+                    <a href="#chochochips" id="gochochochips">chochochips</a>
+                    <a href="#Arcoirischips" id="goArcoirischips">Arcoirischips</a>
+                    <a href="#Frutasmix" id="goFrutasmix">Frutasmix</a>
+                    <a href="#Almendras" id="goAlmendras">Almendras</a>
+                    <a href="#Mani" id="goMani">Mani</a>
+                    <a href="#MyM" id="goMyM">MyM</a>
+                    <a href="#Topicmix" id="goTopicmix">Topicmix</a>
+                    
+                </div>
+            </div>
+
+
+            <div id="tab2">
+                <p>Distribuidores</p>
+                
+            </div>
+            <div id="tab3">
+                <p>Pendientes</p>
+            </div>
+
+        </div>
+
+        <br>
+        <!---divider------>
+       <div class="grid-starting-container">
+            <div class="grid-starting-container">
+             <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-fresa"></div>
+                    <div>
+                        <p id="fresa">Fresa</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chantilly"></div>
+                    <div>
+                        <p id="chantilly">Crema chantilly</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad" >
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chocochips"></div>
+                    <div>
+                        <p id="chocochips">Chocochips</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            
+             <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-fresa"></div>
+                    <div>
+                        <p id="Arcoirischips">Arcoirischips</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chantilly"></div>
+                    <div>
+                        <p id="Frutasmix">Frutasmix</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad" >
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chocochips"></div>
+                    <div>
+                        <p id="Almendras">Almendras</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chantilly"></div>
+                    <div>
+                        <p id="Mani">Mani</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad" >
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chocochips"></div>
+                    <div>
+                        <p id="MyM">MyM</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            <!---divider------>
+            <div class="prinpical-storage-container">
+             <div class="container-of-each-fresa">
+                    <div class="Image-of-somefruit-chocochips"></div>
+                    <div>
+                        <p id="Topicmix">Topicmix</p>
+                        <p>storaged: <span id="change" class="change">0</span></p>
+                        <input type="number" placeholder="cantidad" id="inputfresa" class="input-cantidad">
+                        <button type="button" id="btn-fresa" class="btn-listo">listo</button>
+
+                    </div>
+                    
+
+                </div>
+            </div>
+            
+
+        
+        
+        
+        </div>
+
+    </main>
+
+
+
+    <script>
+         // divider tabs UI
+        $(function(){
+            $("#tabs").tabs();
+        })
+    </script>
+    <script>
+    // divider for edit 
+    $(document).ready(function(){
+
+    $(".btn-listo").click(function(){
+
+        let container = $(this).closest(".container-of-each-fresa");
+
+        let input = parseInt(container.find(".input-cantidad").val()) || 0;
+        let span = container.find(".change");
+
+        let current = parseInt(span.text()) || 0;
+
+        if(input <= 0){
+            alert("Ingrese una cantidad válida");
+            return;
+        }
+
+        if(input > 50){
+            alert("El máximo por ingreso es 50");
+            return;
+        }
+
+        let total = current + input;
+
+        if(total > 50){
+            alert("No puedes tener más de 50 en total");
+            return;
+        }
+
+        span.text(total);
+        container.find(".input-cantidad").val("");
+    });
+
+    });
+    </script>
+    <script>
+         // divider of this secction is for click in the section of admi
+        $("#gofresa").click(function(){
+
+        let elemento = $("#fresa");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#gochantilly").click(function(){
+
+        let elemento = $("#chantilly");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#gochochochips").click(function(){
+
+        let elemento = $("#chocochips");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white");
+        }, 300);
+
+        });
+        //divider
+         $("#goArcoirischips").click(function(){
+
+        let elemento = $("#Arcoirischips");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#goFrutasmix").click(function(){
+
+        let elemento = $("#Frutasmix");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#goFrutasmix").click(function(){
+
+        let elemento = $("#Frutasmix");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#goAlmendras").click(function(){
+
+        let elemento = $("#Almendras");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+         //divider
+         $("#goMani").click(function(){
+
+        let elemento = $("#Mani");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+        //divider
+         $("#goMyM").click(function(){
+
+        let elemento = $("#MyM");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white"); 
+        }, 300);
+
+        });
+         //divider 
+         $("#goTopicmix").click(function(){
+
+        let elemento = $("#Topicmix");
+
+        elemento.css("transition", "0.3s");
+
+        elemento.css("background-color", "red");
+
+        setTimeout(function(){
+            elemento.css("background-color", "white");
+        }, 300);
+
+        });
+    </script>
+    
+    
+</body>
+
+</html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles8-8.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>Selecion de metodo de pago</title>
+</head>
+<body>
+
+    <nav class="modal-nav">
+        <div class="modal-image">
+            <a href="#">
+                <img src="/image/Logo Moda Tipográfico Verde Aesthetic.png" alt="logo" width="100" height="90px">
+            </a>
+        </div>
+        <label for="toggle-modal"  class="modal-open-button">Menu</label>
+        <input type="checkbox" id="toggle-modal" class="modal-state">
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <ul class="modal-ul">
+                    <li class="modal-li"> <a href="/index3 1 1.html" class="modal-li" target="_blank">Home</a></li>
+
+                    <li class="modal-li"> <a href="/index3-3.html" class="modal-li" target="_blank">About us</a></li>
+
+                    <li class="modal-li"> <a href="/index3-2.html" class="modal-li" target="_blank">Contant</a></li>
+
+                    <li class="modal-li"> <a href="/index4-4.html" class="modal-li">Information</a></li>
+
+                    <li class="modal-li"> <a href="/index5-5.html" class="modal-li">Events</a></li>
+                    
+                    <li class="modal-li"> <a href="/index6-6.html" class="modal-li">Stores</a></li>
+                </ul>
+                <div class="model-seccion-box">
+                    <li class="model-seccion">sing in</li>
+
+                </div>
+            <label for="toggle-modal" class="modal-close-button"> close</label>
+
+            </div>
+       
+        </div>
+    </nav>
+    <main>
+        <h1 class="titile-medoto-pago">
+            selecione el metodo de pago
+        </h1>
+        <div class="container-main-seleccion">
+            <div class="container-paid-main-2-1">
+                    <button type="button" class="container-paid-main-btn" id="tarjeta">
+                        <i class="fa-solid fa-wallet"></i> 
+                        Tarjeta de crédito/débito
+                    </button>
+             </div>
+                <div class="container-paid-main-2-1">
+                    <button type="button" class="container-paid-main-btn" id="paypal">
+                        <i class="fa-brands fa-paypal"></i> 
+                       Paypal
+                    </button>
+                </div>
+    
+                <div class="container-paid-main-2-1">
+                    <button type="button" class="container-paid-main-btn" id="transferencia">
+                        <i class="fa-solid fa-money-bill-transfer"></i> 
+                          Transferencia bancaria
+                    </button>
+                 </div>
+                <div class="container-paid-main-2-1">
+                    <button type="button" class="container-paid-main-btn" id="sinpe">
+                        <i class="fa-solid fa-money-bill-wave"></i> 
+                           Sinpe Móvil
+                    </button>
+        
+                </div>
+        </div>
+
+        
+
+
+
+        <!--contenido principal de pago------->
+       
+        <div class="container-pago">
+            <div id="form-tarjeta" class="form-pago-card">
+                <h3>Datos de tarjeta</h3>
+                <input type="text" placeholder="Número de tarjeta">
+                <input type="text" placeholder="Nombre del titular">
+                <input type="text" placeholder="MM/AA">
+                <input type="text" placeholder="CVV">
+            </div>
+            <div id="form-paypal" class="form-pago-Paypal">
+                <h3>Paypal</h3>
+                <input type="email" placeholder="Correo de PayPal">
+            </div>
+
+            <div id="form-transferencia" class="form-pago-transferencia">
+                <h3>Transferencia</h3>
+                <input type="text" placeholder="Número de cuenta">
+                <input type="text" placeholder="Nombre del banco">
+            </div>
+            <div id="form-sinpe" class="form-pago-sinpe">
+                <h3>Sinpe Móvil</h3>
+                <input type="text" placeholder="Número de teléfono">
+            </div>
+            
+            
+
+        </div>
+        <div class="container-confirmar-pago">
+            <p>Total a pagar: $ <span id="total">0</span></p>
+            <button type="submit" class="confirmar-pago">Confirmar pago</button>
+            
+        </div>
+        
+    
+
+    </main>
+    <script>
+       let total = localStorage.getItem("totalPago");
+       if (total) {
+            document.getElementById("total").textContent = total;
+       }
+
+     //diverder
+
+    const metodos = document.querySelectorAll('.container-paid-main-2-1');
+
+    let metodoSeleccionado = null;
+
+    metodos.forEach(metodo => {
+    metodo.addEventListener("click", function() {
+
+       //diverder remove
+        metodos.forEach(m => m.classList.remove("activo"));
+
+         //diverder mark
+        this.classList.add("activo");
+
+         //diverder saved select
+        metodoSeleccionado = this.innerText.trim();
+        });
+    });
+
+    //diverder
+    document.getElementById("confirmarPago").addEventListener("click", function() {
+
+    if (!metodoSeleccionado) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Selecciona un método de pago'
+        });
+        return;
+    }
+
+    if (!total || total == 0) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'No hay monto a pagar'
+        });
+        return;
+    }
+
+    Swal.fire({
+        title: 'Confirmar pago',
+        text: 'Método: ' + metodoSeleccionado + ' | Total: $' + total,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Pagar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            Swal.fire({
+                title: 'Procesando...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Pago realizado 🎉',
+                    text: 'Pagaste $' + total + ' con ' + metodoSeleccionado
+                });
+            }, 1500);
+          }
+        });
+    });
+
+
+
+
+
+
+    </script>
+    <script>
+         //diverder for sllidetogle method payment
+        $("#tarjeta").click(function() {
+            $(".form-pago-card").slideToggle();
+            
+        });
+        $("#paypal").click(function() {
+            $(".form-pago-Paypal").slideToggle();
+            
+        });
+        $("#transferencia").click(function() {
+            $(".form-pago-transferencia").slideToggle();
+            
+        });
+        $("#sinpe").click(function() {
+            $(".form-pago-sinpe").slideToggle();
+            
+        });
+
+    </script>
+    <script>
+    //diverder
+    document.querySelector(".confirmar-pago").addEventListener("click", function(e) {
+    e.preventDefault();
+
+    let total = document.getElementById("total").textContent;
+
+    if (!metodoSeleccionado) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Selecciona un método de pago'
+        });
+        return;
+    }
+
+    if (!total || total == 0) {
+        Swal.fire({
+            icon: 'warning',
+            title: 'No hay monto a pagar'
+        });
+        return;
+    }
+
+    Swal.fire({
+        title: 'Confirmar pago',
+        html: `
+            <b>Método:</b> ${metodoSeleccionado} <br>
+            <b>Total:</b> $${total}
+        `,
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Pagar',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            Swal.fire({
+                title: 'Procesando pago...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            setTimeout(() => {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Pago realizado 🎉',
+                    html: `
+                        Pagaste <b>$${total}</b><br>
+                        con <b>${metodoSeleccionado}</b>
+                    `
+                }).then(() => {
+                    
+                    //diverder remove
+                    localStorage.removeItem("totalPago");
+
+                     //diverder go to 
+                    window.location.href = "/index9-9.html";
+                });
+
+            }, 1500);
+           }
+        } );
+    });
+
+    </script>
+    
+</body>
+</html>

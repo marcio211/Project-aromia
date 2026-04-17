@@ -1,0 +1,758 @@
+
+body ,body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+   
+}
+main{
+   flex: 1;
+ 
+}
+
+.modal-state {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    visibility: hidden; /* Hidden by default */
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* When checkbox is checked, display the modal overlay and box */
+.modal-state:checked + .modal-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    background-color: #319435;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Transition for the modal box */
+    transform: translateY(-50px); /* Start slightly above its natural position */
+    transition: transform 0.5s ease-out;
+}
+.modal-state:checked + .modal-overlay .modal-box {
+    transform: translateY(0); /* Move to its natural position */
+}
+
+/* Style for open and close buttons */
+.modal-open-button, .modal-close-button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+.modal-close-button:hover, .modal-open-button:hover {
+    background-color: #367B48;
+}
+.modal-nav{
+    background-color: #367B48;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    align-items: center;
+    
+
+}
+.modal-image img{
+    border: 4px;
+    border-radius: 10px;
+
+}
+@media screen and (max-width: 600px) {
+    .modal-nav{
+    background-color: #367B48;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    margin-right: 0px;
+    align-items: center;
+
+}
+.modal-image img{
+    width: 80px;
+    height: 70px;
+    
+}
+
+}
+.modal-ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-right: 50px;
+    
+   
+   
+}
+.modal-li{
+    background-color: orangered;
+    border-radius: 10px solid red;
+    border-radius: 10px;
+    padding: 4px;
+    text-decoration: none;
+    color: white;
+    
+
+}
+.modal-li a:hover{
+    
+    background-color: rgb(195, 142, 123);
+    
+
+}
+.modal-li:hover{
+   background-color: rgb(195, 142, 123);
+   transform: scale(1.03s);
+   transition: color 0.5s ease-in-out;
+   cursor: pointer;
+    
+
+}
+.modal-li:active{
+    color: aliceblue;
+   
+    
+
+}
+.model-seccion-box{
+    list-style: none;
+    background-color: rgb(239, 241, 241);
+    border-radius: 10px ;
+    padding: 4px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 40px;
+
+}
+
+.model-seccion:hover{
+   background-color: white;
+   transform: scale(1.03s);
+   transition: background-color 0.5s ease-in-out;
+   cursor: pointer;
+
+}
+.model-seccion:active{
+    color: aliceblue !important;
+   
+    
+
+}
+.model-seccion-a{
+  color:  black;
+   text-decoration: none;
+
+}
+
+/*MAIN-FISRT-IMAGE-CENTER*/
+.main-mage-center{
+    overflow: hidden;
+    width: 80%;
+    background-color: #18551a;
+    display: flex;
+    flex-direction: column;
+    margin-left:auto ;
+    margin-right: auto;
+    margin-top: 20px;
+    border-radius: 30px;
+
+    
+   
+}
+.container-1-1{
+    color: rgba(99, 180, 52, 0.692);
+
+   
+}
+@media screen and (max-width:600px){
+    .main-mage-center{
+    overflow: hidden;
+    width:90%;
+    height: 390px;
+    background-color: #4CAF50;
+    display: flex;
+    margin-left:auto ;
+    margin-right: auto;
+    margin-top: 20px;
+    border-radius: 30px;
+
+
+    
+   
+}
+#imagen-change{
+    width:100%;
+    height: 390px;
+   
+    
+    
+
+}
+@media screen and (min-width:600px){
+    .main-mage-center{
+    overflow: hidden;
+    width: 90%;
+    background-color: #4CAF50;
+    display: flex;
+    margin-left:auto ;
+    margin-right: auto;
+    margin-top: 20px;
+    border-radius: 30px;
+
+
+    
+   
+}
+}
+.main-mage-center img{
+    height: 650px;
+    
+
+    
+   
+}
+
+    
+}
+/*media QUERIS first image*/
+.second-container-image{
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+}
+
+.second-image-information{
+    background-image: url("https://www.allrecipes.com/thmb/QVLFJMAUgcriOxRyOmtND47SNI8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/9417511-2eb533b1391547f88b6ba970e4d15348.jpg");
+    width: 50%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    border-radius: 30px;
+
+    
+}
+
+.container-letter-image a{
+    text-decoration: none;
+    background-color: #367B48;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: aliceblue;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+
+}
+.container-letter-image h2,p{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(110, 88, 84);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 20px;
+
+}
+.container-letter-image h2{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(15, 99, 47);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 25px;
+
+}
+.container-letter-image a:hover{
+    background-color: #1d532c;
+    
+}
+.container-letter-image a:active{
+    background-color: #50aa6a;
+    
+}
+
+/*media QUERIS first image*/
+@media screen and (max-width:600px) {
+    .second-container-image{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+     border-radius: 30px;
+}
+.second-image-information{
+    background-image: url("https://www.allrecipes.com/thmb/QVLFJMAUgcriOxRyOmtND47SNI8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/9417511-2eb533b1391547f88b6ba970e4d15348.jpg");
+    width: 100%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    border-radius: 30px;
+
+    
+}
+}
+
+@media screen and (min-width:600px) {
+    .second-container-image{
+    display: flex;
+    margin-top: 30px;
+    gap:10px;
+    padding: 10px 80px;
+    align-items: center;
+    text-align: center;
+    float: left;
+    border-radius: 30px;
+   }
+   .second-image-information{
+    padding: 20px;
+
+   }
+}
+
+.second-container-image-3{
+    display: flex;
+    flex-direction: row-reverse;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+
+}
+.second-image-information-3{
+    background-image: url("/image/AROMIA-CONTAINER.png");
+    width: 50%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+     border-radius: 50%;
+
+}
+.container-letter-image-3 a{
+    text-decoration: none;
+    background-color: #367B48;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: aliceblue;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+
+}
+.container-letter-image-3 h2,p{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(110, 88, 84);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 20px;
+
+}
+.container-letter-image-3 h2{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(15, 99, 47);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 25px;
+
+}
+.container-letter-image-3 a:hover{
+    background-color: #1d532c;
+    
+}
+.container-letter-image-3 a:active{
+    background-color: #50aa6a;
+    
+}
+/*media QUERIS second-3 image*/
+@media screen and (max-width:600px) {
+    .second-container-image-3{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+    border-radius: 50%;
+}
+.second-image-information-3{
+    background-image: url("/image/AROMIA-CONTAINER.png");
+    width: 100%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    border-radius: 50%;
+
+    
+}
+}
+
+@media screen and (min-width:600px) {
+    .second-container-image-3{
+    display: flex;
+    margin-top: 30px;
+    gap:10px;
+    padding: 10px 80px;
+    align-items: center;
+    text-align: center;
+    float: left;
+    border-radius: 50%;
+   }
+   .second-image-information-3{
+    padding: 20px;
+
+   }
+}
+
+/*contacto style*/
+
+.second-container-image-4{
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+
+
+}
+
+.second-image-information-4{
+    background-image: url("/image/contacto.png");
+    width: 50%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    border-radius: 30px;
+
+}
+
+.container-letter-image-4 a{
+    text-decoration: none;
+    background-color: #367B48;
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: aliceblue;
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+
+}
+.container-letter-image-4 h2,p{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(110, 88, 84);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 20px;
+
+}
+.container-letter-image-4 h2{
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: rgb(15, 99, 47);
+    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 25px;
+
+}
+.container-letter-image-4 a:hover{
+    background-color: #1d532c;
+    
+}
+.container-letter-image-4 a:active{
+    background-color: #50aa6a;
+    
+}
+/*media QUERIS first image*/
+@media screen and (max-width:600px) {
+    .second-container-image-4{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap: 20px;
+    padding: 10px 20px;
+    align-items: center;
+    text-align: center;
+    float: left;
+     border-radius: 30px;
+}
+.second-image-information-4{
+    background-image: url("/image/contacto.png");
+    width: 100%;
+    height: 300px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-clip: border-box;
+    border-radius: 30px;
+
+    
+}
+}
+
+@media screen and (min-width:600px) {
+    .second-container-image-4{
+    display: flex;
+    margin-top: 30px;
+    gap:10px;
+    padding: 10px 80px;
+    align-items: center;
+    text-align: center;
+    float: left;
+    border-radius: 30px;
+   }
+   .second-image-information-4{
+    padding: 20px;
+
+   }
+}
+
+
+/*grid*/
+.prinsipal-grid-main{
+    width: 100%;
+    height: 400px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #1d532c;
+    margin-bottom: 20px;
+    border-radius: 50px;
+}
+@media screen and (max-width:600px) {
+    .prinsipal-grid-main{
+        width: 100%;
+        height: 100%;
+        display: flex;
+        gap: 20px;
+        flex-direction: column;
+        background-color: #1d532c;
+   
+    
+    }
+   .div-outside{
+        position: absolute;
+        right: 50px;
+        color: white;
+        font-family: 'Times New Roman', Times, serif;
+        font-weight: bold;
+        font-style: italic;
+
+    }
+    
+}
+
+/*grid primera imagen contenedor*/
+.sabores-image-sgrid{
+    background-image: url("/image/sabores.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-clip: border-box;
+    width: 200px;
+    border-radius: 10px;
+    height: 190px;
+    text-align: center;
+    color: white;
+
+
+}
+.p-sabores {
+   
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+
+}
+
+.sabores-image-sgrid:hover{
+    cursor: pointer;
+    border: 1px solid white;
+    
+}
+/*grid primera imagen contenedor*/
+
+
+/*grid segunda imagen contenedor*/
+.Personalizar-image-sgrid{
+    background-image: url("/image/personalizar.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-clip: border-box;
+    width: 200px;
+    border-radius: 10px;
+    height: 190px;
+    text-align: center;
+    color: white;
+
+}
+.p-personaliza {
+  
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+
+}
+.Personalizar-image-sgrid:hover{
+    cursor: pointer;
+    border: 1px solid white;
+    
+}
+/*grid segunda imagen contenedor*/
+
+/*grid tercera imagen contenedor*/
+.Gestionar-image-sgrid{
+    background-image: url("/image/gestion.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-clip: border-box;
+    width: 200px;
+    border-radius: 10px;
+    height: 190px;
+    text-align: center;
+    color: white;
+
+
+}
+.p-gestion {
+   
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+
+}
+.Gestionar-image-sgrid:hover{
+    cursor: pointer;
+    border: 1px solid white;
+    
+}
+/*grid tercera imagen contenedor*/
+
+/*grid cuarta imagen contenedor*/
+.Eventos-image-sgrid{
+    background-image: url("/image/eventos.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-clip: border-box;
+    width: 200px;
+    border-radius: 10px;
+    height: 190px;
+    text-align: center;
+    color: white;
+
+}
+.Eventos-image-sgrid:hover{
+    cursor: pointer;
+    border: 1px solid white;
+    
+}
+.p-eventos{
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+
+}
+/*grid cuarta imagen contenedor*/
+
+
+.div-outside{
+    position: absolute;
+    margin: 300px;
+    margin-top: -10px;
+    color: white;
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    font-style: italic;
+
+}
+/*footer*/
+/*footer styles*/
+.footer-down-one{
+    border-radius: 6px;
+    background-color: orangered;
+    text-align: center;
+    padding: 3px;
+   
+   
+}
+.footer-down-one a{
+    color: aliceblue;
+    font-size: 24px;
+    margin: 0 15px;
+    transition: 0.3s;
+   
+
+}
+.footer-down-one a:hover{
+    color: aliceblue;
+}
+.footer-down-one p{
+    color: aliceblue;
+    margin-top: 20px;
+    font-size: 14px;
+    
+}

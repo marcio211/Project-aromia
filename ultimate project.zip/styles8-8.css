@@ -1,0 +1,257 @@
+body{
+    margin: 0;
+    padding: 0;
+}
+
+.modal-state {
+    display: none;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    visibility: hidden; /* Hidden by default */
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* When checkbox is checked, display the modal overlay and box */
+.modal-state:checked + .modal-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    background-color: #319435;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Transition for the modal box */
+    transform: translateY(-50px); /* Start slightly above its natural position */
+    transition: transform 0.5s ease-out;
+}
+.modal-state:checked + .modal-overlay .modal-box {
+    transform: translateY(0); /* Move to its natural position */
+}
+
+/* Style for open and close buttons */
+.modal-open-button, .modal-close-button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+    border-radius: 10px;
+}
+
+.modal-close-button:hover, .modal-open-button:hover {
+    background-color: #367B48;
+}
+.modal-nav{
+    background-color: #367B48;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    align-items: center;
+    
+
+}
+.modal-image img{
+    border: 4px;
+    border-radius: 10px;
+
+}
+@media screen and (max-width: 600px) {
+    .modal-nav{
+    background-color: #367B48;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    margin-right: 0px;
+    align-items: center;
+
+}
+.modal-image img{
+    width: 80px;
+    height: 70px;
+    
+}
+
+}
+.modal-ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-right: 50px;
+    
+   
+   
+}
+.modal-li{
+    background-color: orangered;
+    border-radius: 10px solid red;
+    border-radius: 10px;
+    padding: 4px;
+    text-decoration: none;
+    color: white;
+    
+
+}
+.modal-li a:hover{
+    
+    background-color: rgb(195, 142, 123);
+    
+
+}
+.modal-li:hover{
+   background-color: rgb(195, 142, 123);
+   transform: scale(1.03s);
+   transition: color 0.5s ease-in-out;
+   cursor: pointer;
+    
+
+}
+.modal-li:active{
+    color: aliceblue;
+   
+    
+
+}
+.model-seccion-box{
+    list-style: none;
+    background-color: rgb(239, 241, 241);
+    border-radius: 10px ;
+    padding: 4px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 40px;
+
+}
+
+.model-seccion:hover{
+   background-color: white;
+   transform: scale(1.03s);
+   transition: background-color 0.5s ease-in-out;
+   cursor: pointer;
+
+}
+.model-seccion:active{
+    color: aliceblue !important;
+   
+
+
+}
+/*metodo de pago*/
+.titile-medoto-pago{
+    font-weight: bold;
+    text-align: center;
+    font-style: italic;
+    margin-top: 20px;
+    text-decoration: underline 2px solid seagreen;
+}
+.container-main-seleccion{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+    
+}
+.container-main-seleccion button{
+    background-color: seagreen;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+    border-radius: 10px;
+    font-size: 18px;
+    font-style: italic;
+    width: 450px;
+    cursor: pointer;
+}
+/*second part*/
+.container-pago{
+    margin-top: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+
+}
+
+.container-confirmar-pago{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    background-color: seagreen;
+}
+.container-confirmar-pago span{
+    color: orangered;
+}
+.container-confirmar-pago p{
+    padding: 10px;
+    padding-right: 100px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+}
+
+.container-confirmar-pago button{
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+
+   
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.form-pago-card{
+    display: none;
+}
+.form-pago-Paypal{
+    display: none;
+}
+.form-pago-transferencia{
+    display: none;
+}
+.form-pago-sinpe{
+    display: none;
+}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!----Links----->
+    <link rel="stylesheet" href="/stylessinin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+     <!---Scripts------->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <title>Sign in</title>
+
+</head>
+<body>
+    <div class="principal-container">
+        <div class="container-second">
+            <div class="image"></div>
+            <p>Tener una cuenta permite recibir descuentos y mantenerte informado</p>
+            <fieldset>
+                <legend>Email</legend>
+                <input type="email" placeholder="Email" aria-autocomplete="both" class="o" aria-expanded="true" aria-required="true" id="email">
+            </fieldset>
+            <fieldset class="second-hide" id="second-hide">
+                <legend>Password</legend>
+                <input type="password" placeholder="Password" class="o" aria-expanded="true" aria-required="true" id="password">
+            </fieldset>
+            <button type="submit" id="btnNext" class="btnNext">Siguiente</button>
+            <a href="#" class="newaccount">Crear cuenta</a>
+            
+
+        </div>
+    </div>
+    
+        
+</body>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+   let step = 1; // controla en qué paso estás
+   document.getElementById("btnNext").addEventListener("click", function() {
+    
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+     // divider for validation of the email
+    if (step === 1) {
+
+        if (email === "") {
+            Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "El email es obligatorio"
+            });
+            return;
+        }
+
+        if (!regex.test(email)) {
+            Swal.fire({
+                icon: "warning",
+                title: "Email inválido",
+                text: "Ingrese un correo válido"
+            });
+            return;
+        }
+        if (email === "admin1@gmail.com"){
+           
+            $("#second-hide").slideDown();
+
+            step = 2; 
+            return;
+        }
+
+        
+        $("#second-hide").slideDown();
+
+        step = 2; 
+        return;
+    }
+
+    //divider second step on the road
+    if (step === 2) {
+
+        if (password === "") {
+            Swal.fire({
+                icon: "error",
+                title: "Error",
+                text: "La contraseña es obligatoria"
+            });
+            return;
+        }
+
+        if (password.length < 6) {
+            Swal.fire({
+                icon: "warning",
+                title: "Contraseña débil",
+                text: "Debe tener al menos 6 caracteres"
+            });
+            return;
+        }
+        if(password === "Aromia0110"){
+            Swal.fire({
+            icon: "success",
+            title: "¡Bienvenido!",
+            text: "Sesión iniciada correctamente 🎉",
+            confirmButtonText: "Ir al inicio"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "inventarioindex.html";
+            }
+        });
+        return;
+    
+        }
+
+        // Guardar sesión with the user name 
+        localStorage.setItem("user", email);
+
+        Swal.fire({
+            icon: "success",
+            title: "¡Bienvenido!",
+            text: "Sesión iniciada correctamente 🎉",
+            confirmButtonText: "Ir al inicio"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/index3 1 1.html";
+            }
+        });
+    }
+
+});
+</script>
+<script>
+    let user = localStorage.getItem("user");
+
+    if (user) {
+    Swal.fire({
+        icon: "success",
+        title: "Bienvenido 👋",
+        text: user
+    });
+    } 
+
+</script>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contant</title>
+
+    <!----links----->
+    <link rel="stylesheet" href="/styles3-2.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!----links----->
+
+    <!---scripts JQuery and sweetAlert---->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.3/jquery-ui.min.js"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    <!---scripts---->
+    
+</head>
+<body>
+    <nav class="modal-nav">
+        <div class="modal-image">
+            <a href="#">
+                <img src="/image/Logo Moda Tipográfico Verde Aesthetic.png" alt="logo" width="100" height="90px">
+            </a>
+        </div>
+        <label for="toggle-modal"  class="modal-open-button">Menu</label>
+        <input type="checkbox" id="toggle-modal" class="modal-state">
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <ul class="modal-ul">
+                    <li class="modal-li" id="modal-li-Home"><a href="/index3 1 1.html" target="_blank">Home</a>
+                    </li>
+                    <li class="modal-li" id="modal-li-About-us"><a href="/index3-3.html">About us</a>
+                    </li>
+                    <li class="modal-li" id="modal-li-Contant"><a href="/index3-2.html">Contant</a>
+                    </li>
+                    <li class="modal-li" id="modal-li-Information"><a href="/index4-4.html">Information</a>
+                    </li>
+                    <li class="modal-li" id="modal-li-Events"><a href="/index5-5.html">Events</a>
+                    </li>
+                    <li class="modal-li" id="modal-li-Stores"><a href="/index6-6.html">Stores</a>
+                    </li>
+                </ul>
+                <div class="model-seccion-box">
+                    <li class="model-seccion">sing in</li>
+
+                </div>
+            <label for="toggle-modal" class="modal-close-button"> close</label>
+
+            </div>
+       
+        </div>
+    </nav>
+
+    <main>
+        <div class="main-contant-info">
+            <h2>Contacto</h2>
+            <p>Nuestro equipo se pondrá en contacto con usted a la mayor brevedad posible para brindarle la atención y el seguimiento correspondiente a su solicitud.
+            Agradecemos de antemano su interés y comprensión durante este proceso.
+            Le solicitamos amablemente que tenga un poco de paciencia mientras revisamos su información y coordinamos la respuesta más adecuada. Nuestro objetivo es ofrecerle un servicio de calidad y atender su consulta de la manera más eficiente posible.
+            Muchas gracias por su tiempo y confianza. Estamos comprometidos en asistirle y darle una pronta respuesta.</p>
+        </div>
+
+        <form class="form-main-info">
+            <fieldset>
+                <legend>Informacion de contacto</legend>
+                <label for="name">Nombre:</label>
+                <input type="text" name="name" id="name">
+                <label for="apellidos">Apellidos:</label>
+                <input type="text" name="apellidos" id="apellidos">
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email">
+                <label for="phone">Telefono:</label>
+                <input type="number" name="phone" id="phone">
+                <label for="info">Motivo de contacto:</label>
+                <textarea name="info" id="info" placeholder="Esciba" maxlength="200"></textarea>
+                <div class="main-fieltsed-bnt">
+                    <button id="fieltset-bnt">submint</button>
+                </div>
+            </fieldset>
+            
+        </form>
+
+        <div class="main-ifo-safe">
+            <div class="main-info-container">
+                <img src="https://www.speed.ph/wp-content/uploads/Safer-Internet-Day-2024.jpg" alt="">
+            </div>
+            <p>Tu información está segura. Nos comprometemos a proteger tus datos personales utilizando sistemas de seguridad y buenas prácticas de manejo de información. Toda la información que proporciones será tratada con confidencialidad y únicamente se utilizará para los fines establecidos dentro de nuestros servicios. No compartimos tus datos con terceros sin tu consentimiento, y trabajamos constantemente para mantener nuestros sistemas actualizados y protegidos frente a cualquier acceso no autorizado. Tu privacidad y confianza son muy importantes para nosotros.</p>
+        </div>
+
+
+
+
+
+    </main>
+
+
+    <footer class="footer-down-one">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-flickr"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <p class="s">
+            Povered by Black sea <a href="#" target="_blank">Marcio Rivera</a>
+        </p>
+    </footer>
+
+
+    <script> 
+    //This is code for the form 
+        
+        $("#fieltset-bnt").click(function(e){
+            e.preventDefault();
+            if($("#name").val() == ""){
+                swal("Error","Falta llenar Name","error");
+                
+            }
+            else if ($("#apellidos").val() == ""){
+                swal("Error","Falta llenar Apellidos","error");
+
+            }
+            else if ($("#email").val() == ""){
+                swal("Error","Falta llenar Email","error");
+
+            }
+             else if ($("#phone").val() == ""){
+                swal("Error","Falta llenar Phone","error");
+
+            }
+            else if ($("#info").val() == ""){
+                swal("Error","Falta llenar Info","error");
+
+            }
+            else{
+                swal("listo","El formulario se envio correctamente","success")
+                 $("form")[0].reset();
+
+            }
+        
+
+        });
+
+
+    </script>
+    <script>
+       
+       
+    </script>
+
+
+
+    
+</body>
+</html>

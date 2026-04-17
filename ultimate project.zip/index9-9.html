@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <!---Links----->
+    <link rel="stylesheet" href="/styles9-9.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    
+    <!---Scripts----->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <title>Gestion de envio</title>
+</head>
+<body>
+    <nav class="modal-nav">
+        <div class="modal-image">
+            <a href="#">
+                <img src="/image/Logo Moda Tipográfico Verde Aesthetic.png" alt="logo" width="100" height="90px">
+            </a>
+        </div>
+        <label for="toggle-modal"  class="modal-open-button">Menu</label>
+        <input type="checkbox" id="toggle-modal" class="modal-state">
+        <div class="modal-overlay">
+            <div class="modal-box">
+                <ul class="modal-ul">
+                    <li class="modal-li"> <a href="/index3 1 1.html" class="modal-li" target="_blank">Home</a></li>
+
+                    <li class="modal-li"> <a href="/index3-3.html" class="modal-li" target="_blank">About us</a></li>
+
+                    <li class="modal-li"> <a href="/index3-2.html" class="modal-li" target="_blank">Contant</a></li>
+
+                    <li class="modal-li"> <a href="/index4-4.html" class="modal-li">Information</a></li>
+
+                    <li class="modal-li"> <a href="/index5-5.html" class="modal-li">Events</a></li>
+
+                    <li class="modal-li"> <a href="/index6-6.html" class="modal-li">Stores</a></li>
+                </ul>
+                <div class="model-seccion-box">
+                    <li class="model-seccion">sing in</li>
+
+                </div>
+            <label for="toggle-modal" class="modal-close-button"> close</label>
+
+            </div>
+       
+        </div>
+    </nav>
+    <main>
+        <div class="container-pricipal">
+            <div>
+                <h1>Gestion de envio</h1>
+            </div>
+            <div class="pedido-container" id="pedido-container">
+                <h3 id="estado">Preparando pedido...</h3>
+
+                 <div id="progressbar"></div>
+
+                  <p id="tiempo">Tiempo restante: 10:00</p>
+            </div>
+
+
+            <div class="rode">
+               <a href="#" id="envio">Envio entrega</a>
+               <a href="#" id="recojer">Recojer pedido</a>
+
+
+
+            </div>
+            <div class="container">
+            <form id="shippingForm" class="shippingForm">
+                <div class="form-group">
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" name="name" required>
+                
+                </div>
+                <!---divider----->
+                <div class="form-group">
+                    <label for="address">Dirección:</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+                 <!---divider----->
+                <div class="form-group">
+                    <label for="address">Telefono:</label>
+                    <input type="text" id="phone" name="address" required>
+                </div>
+                <button type="submit" id="enviar-form">Enviar</button>
+            </form>
+        </div>
+         <div class="container-map">
+            <h1 class="title-map">Tu pedido esta listo</h1>
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1140.1459977177358!2d-84.15363018714498!3d10.003284983223033!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa0fb001ab89f7d%3A0x617fde9478021298!2zQXJvbcOtYSBTYW4gSm9hcXXDrW4!5e1!3m2!1ses-419!2scr!4v1775264770206!5m2!1ses-419!2scr" 
+            width="500"
+            height="250"
+            style="border: 0;"
+            allowfullscreen=""
+            loading="lazy">
+            </iframe>
+            
+        </div>
+
+
+        </div>
+       
+        
+
+
+
+
+
+
+        
+    </main>
+    <div class="footer-principal">
+            <footer >
+                <footer class="footer-down-one">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-flickr"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            <p class="s">
+                Povered by Black sea <a href="#" target="_blank">Marcio Rivera</a>
+            </p>
+                </footer>
+            </footer>
+
+        </div>
+
+    <script>
+         //diverder send 
+    $("#envio").click(function() {
+
+    Swal.fire({
+        title: '¿Elegir envío?',
+        text: 'Se mostrarán las opciones de entrega',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sí',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            $(".container").slideDown(); 
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Complete sus datos'
+            });
+
+        } else {
+            $(".container").hide();
+            $(".pedido-container").hide();
+        }
+      });
+
+    });
+     //diverder of timer
+    $(document).ready(function(){
+
+    $("#shippingForm").submit(function(e){
+        e.preventDefault();
+
+        let name = $("#name").val().trim();
+        let address = $("#address").val().trim();
+        let phone = $("#phone").val().trim();
+
+        if(name === "" || address === "" || phone === ""){
+            Swal.fire("Complete todos los campos");
+            return;
+        }
+
+        $(".container").slideUp();
+        $(".pedido-container").show();
+
+     });
+
+    });
+   //divider of pick it pu
+   $("#recojer").click(function() {
+
+    Swal.fire({
+        title: '¿Retirar en tienda?',
+        text: 'Se mostrará el mapa de ubicación',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sí',
+        cancelButtonText: 'Cancelar'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            $(".container-map").slideToggle();
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Retiro en tienda seleccionado'
+            });
+        }
+        else{
+            $(".container-map").hide();
+
+          }
+       });
+
+    });
+    //diverder map
+    $("#recojer").click(function() {
+
+    Swal.fire({
+        title: '¿Retirar en tienda?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Sí'
+    }).then((result) => {
+
+        if (result.isConfirmed) {
+
+            $(".container").slideUp();     
+            $(".container-map").slideDown(); 
+
+          }
+       });
+
+    });
+
+
+
+        
+    </script>
+    <script>
+    // divider btn alerta
+    $("#shippingForm").on("submit", function(e) {
+    e.preventDefault();
+
+    let nombre = $("#name").val().trim();
+    let direccion = $("#address").val().trim();
+
+     // divider btn alerta
+    if (nombre === "" || direccion === "") {
+        Swal.fire({
+            icon: 'warning',
+            title: 'Campos incompletos',
+            text: 'Debes llenar nombre y dirección'
+        });
+        return;
+    }
+
+    // divider btn alerta
+    Swal.fire({
+        icon: 'success',
+        title: 'Datos enviados correctamente',
+        text: `Nombre: ${nombre}`
+    }).then(() => {
+        
+        console.log("Formulario válido");
+      });
+    });
+
+    </script>
+    <script>
+    // divider btn alerta of time its well change trhourght time
+    $(function(){
+
+    let progreso = 0;
+    let duracion = 100; 
+    let incremento = 100 / duracion;
+
+    $("#progressbar").progressbar({ value: 0 });
+
+    let intervalo = setInterval(function(){
+
+        progreso += incremento;
+
+        $("#progressbar").progressbar("value", progreso);
+
+         // divider btn alerta
+        let segundosRestantes = Math.floor((100 - progreso) / incremento);
+        let min = Math.floor(segundosRestantes / 60);
+        let sec = segundosRestantes % 60;
+
+        $("#tiempo").text(`Tiempo restante: ${min}:${sec.toString().padStart(2,'0')}`);
+
+        // divider btn alerta
+        if(progreso < 30){
+            $("#estado").text("Preparando pedido 🍓");
+        } else if(progreso < 70){
+            $("#estado").text("En camino 🚚");
+        } else if(progreso < 100){
+            $("#estado").text("Casi llega 📦");
+        } else {
+            $("#estado").text("¡Pedido entregado! ✅");
+            $("#tiempo").text("");
+            clearInterval(intervalo);
+        }
+
+         }, 1000);  // divider timer
+
+    });
+    </script>
+    
+    
+    
+</body>
+</html>

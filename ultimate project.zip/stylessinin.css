@@ -1,0 +1,70 @@
+body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+   
+}
+
+
+main{
+    flex: 1;
+}
+
+/*styles*/
+.image{
+    background-image: url("/image/Logo\ Moda\ Tipográfico\ Verde\ Aesthetic.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-clip: border-box;
+    width: 60px;
+    height: 60px;
+    border-radius: 100px;
+}
+.principal-container{
+    background-color: seagreen;
+    width: 400px;
+    height: 400px;
+    margin-top: 200px;
+    border-radius: 10px;
+    font-style: italic;
+    margin-left: auto;
+    margin-right: auto;
+    color: white;
+   
+
+}
+
+.container-second{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 20px;
+    
+    
+
+}
+.o{
+    padding-right: 50%;
+
+}
+.second-hide{
+    display: none;
+}
+.btnNext{
+    border: 2px unset white;
+    color: white;
+    transform: scale(1);
+    transition: 1s;
+    background-color: rgb(61, 151, 100);
+    cursor: pointer;
+
+}
+.newaccount{
+    text-decoration: none;
+    font-weight: bold;
+    color: orangered;
+    padding: 1px;
+}

@@ -1,0 +1,304 @@
+body ,body{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+   
+}
+
+.modal-state {
+    display: none;
+}
+main{
+    flex: 1;
+    overflow: hidden;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+    visibility: hidden; /* Hidden by default */
+    opacity: 0;
+    transition: visibility 0s, opacity 0.5s ease-in-out;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* When checkbox is checked, display the modal overlay and box */
+.modal-state:checked + .modal-overlay {
+    visibility: visible;
+    opacity: 1;
+}
+
+.modal-box {
+    background-color: #319435;
+    padding: 20px;
+    border-radius: 5px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Transition for the modal box */
+    transform: translateY(-50px); /* Start slightly above its natural position */
+    transition: transform 0.5s ease-out;
+    z-index: 9999;
+}
+.modal-state:checked + .modal-overlay .modal-box {
+    transform: translateY(0); /* Move to its natural position */
+}
+
+/* Style for open and close buttons */
+.modal-open-button, .modal-close-button {
+    cursor: pointer;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    display: inline-block;
+    border: none;
+    transition: background-color 0.3s ease-in-out;
+    border-radius: 10px;
+    z-index: 9999;
+}
+
+.modal-close-button:hover, .modal-open-button:hover {
+    background-color: #367B48;
+}
+.modal-nav{
+    background-color: #367B48;
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    align-items: center;
+    
+
+}
+.modal-image img{
+    border: 4px;
+    border-radius: 10px;
+
+}
+@media screen and (max-width: 600px) {
+    .modal-nav{
+    background-color: #367B48;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px 20px ;
+    margin-right: 0px;
+    align-items: center;
+
+}
+.modal-image img{
+    width: 80px;
+    height: 70px;
+    
+}
+
+}
+.modal-ul{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-right: 50px;
+    
+   
+   
+}
+.modal-li{
+    background-color: orangered;
+    border-radius: 10px solid red;
+    border-radius: 10px;
+    padding: 4px;
+    text-decoration: none;
+    color: white;
+    
+
+}
+.modal-li a:hover{
+    
+    background-color: rgb(195, 142, 123);
+    
+
+}
+
+.modal-li:hover{
+   background-color: rgb(195, 142, 123);
+   transform: scale(1.03s);
+   transition: color 0.5s ease-in-out;
+   cursor: pointer;
+    
+
+}
+.modal-li:active{
+    color: aliceblue;
+   
+    
+
+}
+.model-seccion-box{
+    list-style: none;
+    background-color: rgb(239, 241, 241);
+    border-radius: 10px ;
+    padding: 4px;
+    font-family: cursive;
+    font-weight: bold;
+    margin-bottom: 20px;
+    margin-top: 40px;
+
+}
+
+.model-seccion:hover{
+   background-color: white;
+   transform: scale(1.03s);
+   transition: background-color 0.5s ease-in-out;
+   cursor: pointer;
+
+}
+.model-seccion:active{
+    color: aliceblue !important;
+   
+
+
+}
+/*start right here*/
+
+.grid-starting-container{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    
+    
+    
+   
+    
+    
+}
+@media screen and (max-width:600px) {
+    .grid-starting-container{
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-left: auto;
+    margin-right: auto;
+    
+    
+    }
+    
+}
+@media screen and (min-width:900px) {
+    .grid-starting-container{
+    display: grid;
+     display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    margin: 20px;
+    
+    
+    }
+    
+}
+@media screen and (min-width:1000px) {
+    .grid-starting-container{
+    display: grid;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    margin: 50px;
+    
+    
+    }
+    
+}
+@media screen and (min-width:1200px) {
+    .grid-starting-container{
+    display: grid;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(400px, 1fr));
+    margin: 50px;
+    
+    
+    }
+    
+}
+
+
+.Image-of-somefruit-fresa{
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url("/image-inventary/freasas-inventory.png");
+
+    width: 60px;
+    height: 60px;
+
+
+}
+.container-of-each-fresa{
+    display: flex;
+    flex-direction: row;
+    border: 2px solid seagreen;
+    width: 230px;
+    height: 155px;
+    border-radius: 6px;
+    margin: 5px;
+}
+.container-of-each-fresa button{
+    border: 2px solid orangered;
+    padding: 5px 10px;
+    margin: 4px;
+    border-radius: 50px  ;
+    cursor: pointer;
+}
+.container-of-each-fresa button:active{
+    border: 2px solid rgb(66, 61, 59);
+   
+}
+/*divider of chantilly cream*/
+
+.Image-of-somefruit-chantilly{
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url("/image-inventary/chantilly.jpg");
+
+    width: 60px;
+    height: 60px;
+}
+
+/*divider of chocochips*/
+.Image-of-somefruit-chocochips{
+     background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-image: url("/image-inventary/chips.webp");
+
+    width: 60px;
+    height: 60px;
+
+}
+
+/*divider of chocochips tabs*/
+.container-of-each a{
+    text-decoration: none;
+    margin: 4px;
+    background-color: #8ab094;
+    border-radius: 10px;
+    padding: 3px;
+}
+.container-of-each a:active{
+    background-color: #c6dccc;
+    text-decoration: underline white;
+   
+}
+@media screen and (max-width:600px) {
+    .container-of-each {
+        display: flex;
+        flex-direction: column;
+    }
+    
+}
